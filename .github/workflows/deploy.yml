@@ -26,6 +26,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
 
+      - name: Checkout main repo
+        uses: actions/checkout@v3
+        with:
+          repository: OsirisRTOS/osiris
+          path: osiris
+      
+      - name: Generate docs
+        run: cargo doc --no-deps --workspace
+        working-directory: osiris
+        env:
+          OSIRIS_ARM_HAL: "stm32l4xx"
+
+      - name: Move docs, clean folder
+        run: |
+          mv osiris/target/doc docs
+          rm -rf osiris
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
